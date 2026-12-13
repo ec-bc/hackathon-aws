@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>mapa</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.css">
+	    <script type="importmap">
+		    {"imports": {"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.js"}}
+	    </script>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet">
+    </head>
+
+    <body>
+        <div class="container">
+            <h1 class="text-secondary mt-5">
+                terremotos
+            </h1>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    <label class="text-primary">fecha de inicio</label>
+                    <input type="date" class="form-control shadow" id="fecha_inicio">
+                </div>
+                <div class="col">
+                    <label class="text-primary">fecha de finalización</label>
+                    <input type="date" class="form-control shadow" id="fecha_final">
+                </div> 
+                <div class="col">
+                    <button class="btn btn-primary mt-4" id="botón_mostrar">mostrar</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mt-3">
+            <div class="mx-auto shadow" id="mapa" style="height: 500px; width: 100%"></div>
+        </div>
+
+        <script type="module">
+            // mapa y fondo
+            import {LeafletMap, TileLayer} from 'leaflet';
+            const mapa = new LeafletMap('mapa').setView([0, 0], 1.5);
+            new TileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+	            maxZoom: 19,
+	            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+            }).addTo(mapa);
+            setTimeout(function () {
+                window.dispatchEvent(new Event('resize'));
+            }, 1000);
+        </script>
+    </body>
+</html>
