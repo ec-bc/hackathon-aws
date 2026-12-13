@@ -1,0 +1,56 @@
+header {
+    border: blue 3px solid;
+    padding: 10px;
+    background-color: bisque;
+    margin-bottom: 10px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+}
+
+#terremotos_recientes, #mapa, #noticias, #posts, #voluntariado, #preparación, #hecho, #ayuda {
+    border: black 2px solid;
+    padding: 10px;
+}
+
+#contenido {
+    margin-top: 240px;
+}
+
+#info_terremotos, #red_social, #info_general {
+    display: flex;
+    margin: 0 auto;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+footer {
+    border: teal 3px solid;
+    padding: 10px;
+    background-color: salmon;
+    margin-top: 10px;
+}
+
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #333333;
+}
+
+ul li {
+  float: left;
+}
+
+ul li a {
+  display: block;
+  color: white;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+ul li a:hover {
+  background-color: #111111;
+}

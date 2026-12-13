@@ -1,6 +1,7 @@
 set -e
 REPO="https://github.com/ec-bc/hackathon-aws.git/página-web"
 
+# sudo snap start amazon-ssm-agent
 apt-get update -y
 apt-get install -y nginx git
 
