@@ -42,7 +42,15 @@
         </div>
 
         <script>
-            // arreglo temporal para error local
+            // arreglo para error de cors (no lo pude arreglar por acá)
+            /*
+            const express = require("../node_modules/express");
+            const app = express();
+            const cors = require('../node_modules/cors');
+            app.use(cors()); 
+            */
+
+            // arreglo temporal para error local de open street maps
             'use strict';
 
             async function fetchImage(url, callback, headers, abort) {
@@ -137,6 +145,17 @@
             setTimeout(function () {
                 window.dispatchEvent(new Event('resize'));
             }, 1000);
+
+            // acceso a la API
+            const api_url = "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson";
+
+            async function getData(inicio, fin) {
+                const respuesta = await fetch(api_url + inicio + fin);
+                const data = await response.json();
+                console.log(data);
+            }
+
+            getData("&starttime=2022-06-01", "&endtime=2022-06-02");
         </script>
     </body>
 </html>
