@@ -150,6 +150,12 @@
             const api_url = "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson";
 
             async function getData(inicio, fin) {
+
+                mapa.eachLayer((layer) => {
+                    layer.remove();
+                })
+                tiles.addTo(mapa);
+
                 const respuesta = await fetch(api_url + inicio + fin);
                 const data = await respuesta.json();
                 console.log(data);
@@ -159,21 +165,20 @@
                     let lat = data.features[i].geometry.coordinates[1];
                     let lng = data.features[i].geometry.coordinates[0];
 
-                    const círculo = L.circleMarker([0, 0], {
-                        radius: r,
-                        color:'red',
-                        fillColor: '#f03',
-                        fillOpacity: 0.5
-                    }).addTo(mapa)
+                    const marcador = L.marker([0, 0]).addTo(mapa)
 
-                    círculo.setLatLng([lat, lng]);
+                    marcador.setLatLng([lat, lng]);
                     let fecha_ms = new Date(data.features[i].properties.time);
                     let fecha = fecha_ms.toUTCString();
-                    círculo.bindTooltip("<h5>" + data.features[i].properties.place + "</h5><p>Magnitud: " + data.features[i].properties.mag + "</p><p>" + fecha + "</p>");
+                    marcador.bindTooltip("<h5>" + data.features[i].properties.place + "</h5><p>Magnitud: " + data.features[i].properties.mag + "</p><p>" + fecha + "</p>");
                 }
             }
 
-            getData("&starttime=2022-06-01", "&endtime=2022-06-02");
+            document.getElementById("btn").onclick = () => {
+                let inicio = "&starttime=" + document.getElementById("fecha_inicio").value;
+                let final = "&endtime=" + document.getElementById("fecha_final").value;
+                getData(inicio, fin);
+            }
         </script>
     </body>
 </html>
