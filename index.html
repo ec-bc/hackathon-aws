@@ -146,6 +146,12 @@
                 window.dispatchEvent(new Event('resize'));
             }, 1000);
 
+            new FullscreenControl({
+                position: "topright",
+                enterTitle: "entrar a pantalla completa",
+                exitTitle: "salir de pantalla completa"
+            }).addTo(mapa);
+
             // acceso a la API
             const api_url = "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson";
 
@@ -177,7 +183,7 @@
             document.getElementById("botón_mostrar").onclick = () => {
                 let inicio = "&starttime=" + document.getElementById("fecha_inicio").value;
                 let final = "&endtime=" + document.getElementById("fecha_final").value;
-                getData(inicio, fin);
+                getData(inicio, final);
             }
         </script>
     </body>
